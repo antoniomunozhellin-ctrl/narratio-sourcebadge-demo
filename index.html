@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Narratio SourceBadge™ · Live Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --n-bg: #050509;
+      --n-surface: #111018;
+      --n-surface-soft: #181720;
+      --n-border-subtle: #272532;
+      --n-border-strong: #3a3847;
+      --n-text-main: #f7f4ef;
+      --n-text-muted: #9b95a3;
+      --n-accent: #8B1A1A;
+      --n-accent-soft: rgba(139, 26, 26, 0.18);
+      --n-radius-lg: 18px;
+      --n-radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                   "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #2b1a22 0, #050509 40%, #010104 100%);
+      color: var(--n-text-main);
+    }
+
+    .shell {
+      max-width: none;
+      margin: 0;
+      background: linear-gradient(135deg, #15131e 0%, #0d0c14 100%);
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      position: relative;
+      padding: 24px 40px 40px;
+    }
+
+    .shell::before {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(139, 26, 26, 0.26), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.06), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .shell-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 800px) {
+      .shell {
+        padding: 18px 16px 24px;
+      }
+    }
+
+    /* HEADER */
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-logo-img {
+      width: 280px;
+      height: auto;
+      display: block;
+      margin: 0;
+    }
+
+    .brand-headline {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .brand-subheadline {
+      font-size: 13px;
+      color: var(--n-text-muted);
+      margin: 0;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--n-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .pill-env {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--n-border-strong);
+      background: rgba(10,10,18,0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--n-text-muted);
+    }
+
+    .pill-env-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #32d583;
+      box-shadow: 0 0 0 4px rgba(50,213,131,0.25);
+    }
+
+    /* LAYOUT */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: 22px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--n-text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: radial-gradient(circle at 0 0, rgba(255,255,255,0.03), transparent 55%),
+                  var(--n-surface);
+      border-radius: var(--n-radius-md);
+      border: 1px solid var(--n-border-subtle);
+      padding: 16px 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at 0 0, rgba(255,255,255,0.06), transparent 55%);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    p.muted {
+      font-size: 12px;
+      color: var(--n-text-muted);
+      margin: 0 0 10px;
+    }
+
+    small.helper {
+      font-size: 11px;
+      color: var(--n-text-muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* INPUTS */
+    textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--n-border-subtle);
+      background: #111018;
+      color: var(--n-text-main);
+      padding: 8px 10px;
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    textarea::placeholder {
+      color: rgba(155,149,163,0.7);
+    }
+
+    #article-input {
+      min-height: 140px;
+      margin-bottom: 10px;
+    }
+
+    #sources-input,
+    #lists-input {
+      min-height: 70px;
+      max-height: 110px;
+      margin-top: 4px;
+    }
+
+    .input-shell {
+      border-radius: 18px;
+      border: 1px dashed var(--n-border-subtle);
+      background: #111018;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--n-text-muted);
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: 1px solid var(--n-accent);
+      background: var(--n-accent);
+      color: #fdf7f2;
+      padding: 8px 18px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-primary span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .status {
+      font-size: 11px;
+      color: var(--n-text-muted);
+      margin-top: 6px;
+    }
+
+    .status strong {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .kpi {
+      border-radius: 14px;
+      background: #181621;
+      border: 1px solid var(--n-border-subtle);
+      padding: 10px 10px 9px;
+      font-size: 11px;
+    }
+
+    .kpi-label {
+      color: var(--n-text-muted);
+    }
+
+    .kpi-value {
+      display: block;
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+
+    .kpi-tagline {
+      font-size: 11px;
+      color: var(--n-text-muted);
+      margin-top: 2px;
+    }
+
+    .insights {
+      font-size: 12px;
+      color: var(--n-text-muted);
+      margin-top: 8px;
+    }
+
+    .insights strong {
+      color: #f7f4ef;
+    }
+
+    /* BADGE PREVIEW */
+    .badge-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid var(--n-border-subtle);
+      background: radial-gradient(circle at 0 0, rgba(255,255,255,0.12), transparent 55%),
+                  linear-gradient(135deg, #1b1824, #13111b);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .badge-score {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      background: #222033;
+      color: #fdf7f2;
+    }
+
+    .badge-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+    }
+
+    .badge-title {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 10px;
+      color: var(--n-text-muted);
+    }
+
+    .badge-desc {
+      font-size: 11px;
+      color: var(--n-text-main);
+    }
+
+    .badge-pill {
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      border: 1px solid var(--n-border-subtle);
+      background: rgba(0,0,0,0.3);
+      color: var(--n-text-muted);
+    }
+
+    .badge-green {
+      border-color: #1fbf75;
+      box-shadow: 0 0 0 1px rgba(31,191,117,0.5);
+    }
+
+    .badge-amber {
+      border-color: #f5b342;
+      box-shadow: 0 0 0 1px rgba(245,179,66,0.4);
+    }
+
+    .badge-red {
+      border-color: #f04438;
+      box-shadow: 0 0 0 1px rgba(240,68,56,0.4);
+    }
+
+    .badge-panel {
+      border-radius: 18px;
+      border: 1px solid var(--n-border-subtle);
+      background: #151320;
+      padding: 12px 12px 10px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .badge-panel.visible {
+      display: block;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--n-border-subtle);
+      margin-top: 10px;
+      background: #151320;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    thead {
+      background: #1c1a27;
+      color: var(--n-text-muted);
+    }
+
+    th, td {
+      padding: 7px 9px;
+      border-top: 1px solid #262433;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(1) td {
+      background: #181623;
+    }
+
+    .cms-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cms-tag {
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      border: 1px solid var(--n-border-subtle);
+      background: #181621;
+      color: var(--n-text-muted);
+    }
+
+    .cms-tag strong {
+      color: #f7f4ef;
+      font-weight: 500;
+    }
+
+    .overall-score {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .overall-tagline {
+      font-size: 11px;
+      color: var(--n-text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <div class="shell-inner">
+
+    <!-- HEADER -->
+    <header class="top">
+      <div class="brand-stack">
+        <img class="brand-logo-img" src="assets/narratio-logo-light.png" alt="Narratio logo" />
+        <h1 class="brand-headline">NARRATIO SOURCEBADGE™</h1>
+        <p class="brand-subheadline">
+          Badge público con TrustScore, procedencia y Evidence Graph embebido.
+        </p>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <div class="hero-kicker">Sandbox en vivo · Solo frontend</div>
+        <div class="pill-env">
+          <span class="pill-env-dot"></span>
+          <span>Entorno de demostración · No se almacenan datos</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <section class="layout">
+      <!-- LEFT: CONTENIDO + PRE-CHECK -->
+      <div>
+        <div class="section-title">1 · Contenido y pre-check editorial</div>
+        <article class="card">
+          <div class="card-inner">
+            <h2>Texto del artículo o comunicado</h2>
+            <p class="muted">
+              Pega aquí el borrador que quieres publicar. SourceBadge™ lo utiliza
+              para calcular similitud, verificar procedencia y generar el TrustScore.
+            </p>
+
+            <textarea id="article-input" placeholder="Ejemplo:
+El 65% de la energía eléctrica consumida por la compañía procede ya de fuentes renovables.
+La huella de carbono se ha reducido un 18% desde 2018 en términos de emisiones de alcance 1 y 2.
+En 2024, la inversión en I+D superó los 250 millones de euros, priorizando tecnologías limpias."></textarea>
+
+            <div class="input-shell">
+              Fuentes internas y externas (una por línea): URLs, IDs de informes, referencias de BI, etc.
+              <textarea id="sources-input" placeholder="https://ejemplo.com/informe-esg-q3
+id:bi_dashboard_energía
+https://ejemplo.com/noticia-renovables"></textarea>
+            </div>
+
+            <div class="input-shell">
+              Listas de confianza / denylist (demo simplificada):
+              <textarea id="lists-input" placeholder="allow: newsroom.miempresa.com, ejemplo.com
+deny: fake-news.com, tiktok.com, twitter.com"></textarea>
+              <small class="helper">
+                La demo detecta hosts permitidos/denegados buscando estas palabras clave dentro de cada fuente.
+              </small>
+            </div>
+
+            <button id="run-btn" class="btn-primary">
+              <span class="icon">▶</span>
+              Ejecutar pre-check + SourceBadge™
+            </button>
+
+            <div id="status" class="status">
+              Esperando contenido. Añade texto, fuentes y reglas de allow/deny antes de ejecutar SourceBadge™.
+            </div>
+          </div>
+        </article>
+
+        <div style="height:18px;"></div>
+
+        <article class="card">
+          <div class="card-inner">
+            <h2>Métricas de pre-check</h2>
+            <p class="muted">
+              Aquí se ve lo que haría el pre-check automatizado antes de publicar:
+              detecta similitud/plagio, aplica listas de confianza/denylist y evalúa la procedencia de las fuentes.
+            </p>
+
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="kpi-label">Riesgo de similitud/plagio</div>
+                <span id="kpi-similarity" class="kpi-value">–</span>
+                <div id="kpi-similarity-tag" class="kpi-tagline">
+                  Basado en frases repetidas y estructura interna del texto.
+                </div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Fuentes en allowlist</div>
+                <span id="kpi-allow" class="kpi-value">–</span>
+                <div id="kpi-allow-tag" class="kpi-tagline">
+                  Porcentaje de fuentes que coinciden con tus dominios/IDs de confianza.
+                </div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Hits en denylist</div>
+                <span id="kpi-deny" class="kpi-value">–</span>
+                <div id="kpi-deny-tag" class="kpi-tagline">
+                  Fuentes que coinciden con dominios/IDs marcados como no confiables.
+                </div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Estado del pre-check</div>
+                <span id="kpi-precheck" class="kpi-value">–</span>
+                <div id="kpi-precheck-tag" class="kpi-tagline">
+                  Resultado editorial: apto, revisar o bloqueado antes de publicar.
+                </div>
+              </div>
+            </div>
+
+            <div class="insights" id="kpi-insights">
+              Cuando ejecutes SourceBadge™, verás aquí un resumen editorial de riesgos de similitud,
+              procedencia dudosa y recomendaciones antes de hacer público el contenido.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT: SOURCEBADGE + PANEL DETALLE -->
+      <div>
+        <div class="section-title">2 · SourceBadge™ y panel de detalle</div>
+
+        <article class="card">
+          <div class="card-inner">
+            <h2>SourceBadge™ (preview embebible)</h2>
+            <p class="muted">
+              Así se vería el badge insertado en tu CMS, artículo o aplicación. El color y el TrustScore
+              resumen el resultado del sistema de verificación no binaria.
+            </p>
+
+            <div class="badge-shell">
+              <div id="badge-preview" class="badge-preview">
+                <div id="badge-score" class="badge-score">–</div>
+                <div class="badge-meta">
+                  <div class="badge-title">Narratio SourceBadge™</div>
+                  <div id="badge-desc" class="badge-desc">
+                    Ejecuta la demo para generar un TrustScore y la procedencia asociada.
+                  </div>
+                  <div id="badge-pill" class="badge-pill">
+                    Estado: pendiente de verificación
+                  </div>
+                </div>
+              </div>
+
+              <div id="badge-panel" class="badge-panel">
+                <strong>Panel de trazabilidad (vista de lector)</strong>
+                <p id="panel-summary" style="margin:6px 0 6px; color:var(--n-text-muted);">
+                  Cuando el lector haga clic en el badge, verá aquí un resumen de fuentes, timestamps
+                  y la cadena de verificación aplicada al contenido.
+                </p>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Bloque</th>
+                        <th>Valor</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>TrustScore final</td>
+                        <td id="panel-score">–</td>
+                      </tr>
+                      <tr>
+                        <td>Fuentes analizadas</td>
+                        <td id="panel-sources">–</td>
+                      </tr>
+                      <tr>
+                        <td>Fuentes de alta confianza</td>
+                        <td id="panel-strong">–</td>
+                      </tr>
+                      <tr>
+                        <td>Timestamps clave</td>
+                        <td id="panel-timestamps">–</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="insights" id="panel-insights">
+                  En producción, este panel se alimentaría directamente del Evidence Graph y del
+                  pipeline de verificación. La demo muestra una versión condensada para enseñar cómo
+                  quedaría de cara al público.
+                </div>
+              </div>
+
+              <small class="helper">
+                Haz clic en el SourceBadge™ para desplegar/ocultar el panel, igual que ocurriría en un medio o
+                web institucional.
+              </small>
+            </div>
+          </div>
+        </article>
+
+        <div style="height:18px;"></div>
+
+        <article class="card">
+          <div class="card-inner">
+            <h2>Salida para CMS / BI</h2>
+            <p class="muted">
+              Campos y etiquetas que una integración API-first enviaría a tu CMS, DAM o sistema de BI
+              tras ejecutar SourceBadge™.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Campo</th>
+                    <th>Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>trustscore</td>
+                    <td id="cms-trustscore">–</td>
+                  </tr>
+                  <tr>
+                    <td>badge_state</td>
+                    <td id="cms-badge-state">–</td>
+                  </tr>
+                  <tr>
+                    <td>plagiarism_risk</td>
+                    <td id="cms-plagiarism">–</td>
+                  </tr>
+                  <tr>
+                    <td>provenance_snapshot</td>
+                    <td id="cms-provenance">–</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="cms-tags" id="cms-tags">
+              <span class="cms-tag"><strong>veredicto_editorial:</strong> –</span>
+              <span class="cms-tag"><strong>mostrar_badge_publico:</strong> –</span>
+              <span class="cms-tag"><strong>disclaimer_recomendado:</strong> –</span>
+              <span class="cms-tag"><strong>canales_permitidos:</strong> –</span>
+            </div>
+
+            <div style="margin-top:10px;">
+              <span class="overall-score" id="overall-score">–</span>
+              <div class="overall-tagline" id="overall-tagline">
+                Aquí aparecerá una lectura editorial final: si el contenido está listo para publicarse
+                con badge, requiere matices o debe permanecer solo para uso interno.
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  $('run-btn').addEventListener('click', runSourceBadge);
+  $('badge-preview').addEventListener('click', () => {
+    $('badge-panel').classList.toggle('visible');
+  });
+
+  function runSourceBadge() {
+    const article = $('article-input').value.trim();
+    const sourcesRaw = $('sources-input').value;
+    const listsRaw = $('lists-input').value;
+
+    const sources = sourcesRaw
+      .split('\n')
+      .map(l => l.trim())
+      .filter(Boolean);
+
+    const lists = parseLists(listsRaw);
+    const metrics = computeSourceBadgeMetrics(article, sources, lists);
+
+    updatePrecheck(metrics);
+    updateBadge(metrics);
+    updateCms(metrics);
+
+    $('status').innerHTML =
+      `SourceBadge™ procesó ${metrics.sentences} frase(s) y ${metrics.totalSources} fuente(s).`;
+  }
+
+  function parseLists(text) {
+    const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+    const allow = [];
+    const deny = [];
+
+    lines.forEach(line => {
+      const lower = line.toLowerCase();
+      if (lower.startsWith('allow:')) {
+        const parts = lower.replace('allow:', '').split(',');
+        parts.forEach(p => {
+          const token = p.trim();
+          if (token) allow.push(token);
+        });
+      } else if (lower.startsWith('deny:')) {
+        const parts = lower.replace('deny:', '').split(',');
+        parts.forEach(p => {
+          const token = p.trim();
+          if (token) deny.push(token);
+        });
+      }
+    });
+
+    return { allow, deny };
+  }
+
+  function computeSourceBadgeMetrics(article, sources, lists) {
+    const sentences = article.length
+      ? article.split(/[\.\?\!]\s+/).map(s => s.trim()).filter(Boolean)
+      : [];
+    const sentenceCount = sentences.length;
+
+    // Similitud: cuánta repetición de frases hay
+    const similarity = computeSimilarityRisk(sentences);
+
+    // Clasificación de fuentes vs allow/deny
+    let allowHits = 0;
+    let denyHits = 0;
+    let neutral = 0;
+
+    sources.forEach(s => {
+      const lower = s.toLowerCase();
+      let matched = false;
+
+      lists.allow.forEach(a => {
+        if (!matched && a && lower.includes(a)) {
+          allowHits++;
+          matched = true;
+        }
+      });
+
+      if (!matched) {
+        lists.deny.forEach(d => {
+          if (!matched && d && lower.includes(d)) {
+            denyHits++;
+            matched = true;
+          }
+        });
+      }
+
+      if (!matched) neutral++;
+    });
+
+    const totalSources = sources.length;
+    const allowPct = totalSources > 0 ? Math.round((allowHits / totalSources) * 100) : 0;
+
+    // TrustScore
+    // Base: 80 si hay texto, 60 si muy corto
+    let base = !article ? 0 : (article.length > 300 ? 80 : 60);
+
+    // Penalizaciones por similitud y denylist
+    const simPenalty = similarity > 70 ? 25 : similarity > 40 ? 15 : similarity > 20 ? 7 : 0;
+    const denyPenalty = denyHits >= 3 ? 25 : denyHits === 2 ? 15 : denyHits === 1 ? 8 : 0;
+
+    // Bonificación por allowlist y nº de fuentes
+    const allowBonus = allowPct >= 70 ? 12 : allowPct >= 40 ? 7 : allowPct > 0 ? 3 : 0;
+    const sourceBonus = totalSources >= 5 ? 8 : totalSources >= 2 ? 4 : 0;
+
+    let trustScore = base - simPenalty - denyPenalty + allowBonus + sourceBonus;
+    if (!article) trustScore = 0;
+    if (trustScore < 5 && article) trustScore = 5;
+    if (trustScore > 99) trustScore = 99;
+
+    // Pre-check state
+    let precheck, precheckLabel, precheckMsg;
+    if (!article) {
+      precheck = 'no_content';
+      precheckLabel = 'Sin contenido';
+      precheckMsg = 'No hay texto suficiente para ejecutar un pre-check significativo.';
+    } else if (trustScore >= 80 && similarity <= 35 && denyHits === 0) {
+      precheck = 'pass';
+      precheckLabel = 'Apto para badge público';
+      precheckMsg =
+        'El contenido supera el pre-check: procedencia razonable, similitud controlada y sin ' +
+        'hits significativos en denylist. Candidato a SourceBadge™ visible.';
+    } else if (trustScore >= 60 && denyHits <= 1) {
+      precheck = 'review';
+      precheckLabel = 'Revisar antes de publicar';
+      precheckMsg =
+        'Hay algunos indicadores de riesgo (similitud o procedencia), pero el contenido puede ' +
+        'publicarse con matices y un panel de trazabilidad accesible.';
+    } else {
+      precheck = 'block';
+      precheckLabel = 'Bloqueado en pre-check';
+      precheckMsg =
+        'El sistema detecta demasiadas señales de riesgo (denylist, similitud alta o escasez de ' +
+        'fuentes de confianza). Se recomienda revisar antes de publicar.';
+    }
+
+    // Evidence Graph (resumen)
+    const strongSources = allowHits;
+    const timestamps = totalSources
+      ? `Última verificación: ${new Date().toISOString().slice(0, 10)} · ${totalSources} evento(s)`
+      : 'Sin eventos de verificación registrados en esta demo.';
+
+    return {
+      articleLength: article.length,
+      sentences: sentenceCount,
+      similarity,
+      allowHits,
+      denyHits,
+      neutral,
+      totalSources,
+      allowPct,
+      trustScore: Math.round(trustScore),
+      precheck,
+      precheckLabel,
+      precheckMsg,
+      strongSources,
+      timestamps
+    };
+  }
+
+  function computeSimilarityRisk(sentences) {
+    if (!sentences.length) return 0;
+    const normalized = sentences.map(s =>
+      s.toLowerCase().replace(/\s+/g, ' ').trim()
+    );
+    const total = normalized.length;
+    const unique = new Set(normalized).size;
+    const repetitionRatio = 1 - unique / total;
+
+    // 0 → nada repetido, 1 → todo repetido
+    let risk = repetitionRatio * 100;
+
+    // Ajuste: textos largos toleran algo más de repetición
+    if (total > 6) risk *= 0.8;
+
+    if (risk < 0) risk = 0;
+    if (risk > 100) risk = 100;
+    return Math.round(risk);
+  }
+
+  function updatePrecheck(m) {
+    $('kpi-similarity').textContent = m.articleLength ? m.similarity + ' %' : '–';
+    $('kpi-allow').textContent = m.totalSources ? m.allowPct + ' %' : '–';
+    $('kpi-deny').textContent = m.denyHits.toString();
+    $('kpi-precheck').textContent = m.precheckLabel;
+
+    // Messages
+    let simMsg;
+    if (!m.articleLength) {
+      simMsg = 'Sin contenido no se puede evaluar el riesgo de similitud.';
+    } else if (m.similarity <= 20) {
+      simMsg = 'Estructura variada: bajo riesgo de similitud/plagio interno.';
+    } else if (m.similarity <= 40) {
+      simMsg = 'Cierta repetición de frases. Aun razonable, pero conviene revisar claims clave.';
+    } else if (m.similarity <= 70) {
+      simMsg = 'Repetición significativa. Puede ser un indicio de texto reutilizado o poco editado.';
+    } else {
+      simMsg = 'Riesgo muy alto de similitud. En un entorno real, se recomendaría un análisis específico de plagio.';
+    }
+    $('kpi-similarity-tag').textContent = simMsg;
+
+    let allowMsg;
+    if (!m.totalSources) {
+      allowMsg = 'Sin fuentes no hay procedencia que evaluar.';
+    } else if (m.allowPct >= 70) {
+      allowMsg = 'La mayoría de fuentes procede de dominios o IDs de confianza definidos por la compañía.';
+    } else if (m.allowPct >= 40) {
+      allowMsg = 'Mezcla equilibrada de fuentes de confianza y neutrales.';
+    } else if (m.allowPct > 0) {
+      allowMsg = 'Pocas fuentes en allowlist. Conviene reforzar procedencia con activos internos.';
+    } else {
+      allowMsg = 'Ninguna fuente coincide con la allowlist definida. El sistema trataría todas como neutrales o externas.';
+    }
+    $('kpi-allow-tag').textContent = allowMsg;
+
+    let denyMsg;
+    if (!m.denyHits) {
+      denyMsg = 'No se ha detectado ninguna coincidencia explícita con dominios o IDs marcados como denylist.';
+    } else if (m.denyHits === 1) {
+      denyMsg = 'Se ha detectado 1 fuente en denylist. En un flujo real, se marcaría el contenido para revisión.';
+    } else {
+      denyMsg = `Se han detectado ${m.denyHits} fuentes en denylist. El flujo estándar bloquearía la publicación automática.`;
+    }
+    $('kpi-deny-tag').textContent = denyMsg;
+
+    $('kpi-precheck-tag').textContent = m.precheckMsg;
+
+    const insights = [];
+    if (!m.articleLength) {
+      insights.push(
+        'Añade al menos un párrafo para que el pre-check pueda evaluar similitud y procedencia antes de publicar.'
+      );
+    } else {
+      insights.push(
+        `El texto contiene <strong>${m.sentences}</strong> frase(s) con un riesgo de similitud estimado `
+        + `en <strong>${m.similarity}%</strong> según la repetición de estructuras internas.`
+      );
+      insights.push(
+        `Se han analizado <strong>${m.totalSources}</strong> fuente(s), de las cuales `
+        + `<strong>${m.allowHits}</strong> coinciden con la allowlist y `
+        + `<strong>${m.denyHits}</strong> con la denylist definida.`
+      );
+      insights.push(
+        `El pre-check editorial se resume como: <strong>${m.precheckLabel}</strong>.`
+      );
+    }
+
+    $('kpi-insights').innerHTML = insights.join(' ');
+  }
+
+  function updateBadge(m) {
+    const badge = $('badge-preview');
+    const scoreEl = $('badge-score');
+    const descEl = $('badge-desc');
+    const pillEl = $('badge-pill');
+
+    // Reset classes
+    badge.classList.remove('badge-green', 'badge-amber', 'badge-red');
+
+    if (!m.articleLength) {
+      scoreEl.textContent = '–';
+      descEl.textContent =
+        'Añade texto y ejecuta el pre-check para generar un TrustScore y un badge real.';
+      pillEl.textContent = 'Estado: pendiente de verificación';
+      $('badge-panel').classList.remove('visible');
+      $('panel-summary').textContent =
+        'Sin ejecución previa: el panel de detalle se desplegará cuando SourceBadge™ haya calculado el TrustScore.';
+      $('panel-score').textContent = '–';
+      $('panel-sources').textContent = '–';
+      $('panel-strong').textContent = '–';
+      $('panel-timestamps').textContent = '–';
+      return;
+    }
+
+    scoreEl.textContent = m.trustScore;
+    let colorClass, desc, pill;
+
+    if (m.trustScore >= 80 && m.precheck === 'pass') {
+      colorClass = 'badge-green';
+      desc = 'Contenido verificado con buena procedencia. Candidato a badge público.';
+      pill = 'Estado: SourceBadge™ visible';
+    } else if (m.trustScore >= 60 && m.precheck !== 'block') {
+      colorClass = 'badge-amber';
+      desc = 'Contenido razonablemente soportado. Recomendado mostrar badge con matices.';
+      pill = 'Estado: mostrar con disclaimer';
+    } else {
+      colorClass = 'badge-red';
+      desc = 'Riesgo elevado. Tiene sentido limitar este contenido a uso interno.';
+      pill = 'Estado: no mostrar badge público';
+    }
+
+    badge.classList.add(colorClass);
+    descEl.textContent = desc;
+    pillEl.textContent = pill;
+
+    // Panel de detalle
+    $('badge-panel').classList.add('visible');
+    $('panel-summary').textContent =
+      'Este panel resume cómo se ha calculado el TrustScore, a partir de la procedencia de las fuentes, ' +
+      'las reglas de allow/deny y el análisis de similitud.';
+    $('panel-score').textContent = `${m.trustScore} / 100`;
+    $('panel-sources').textContent = `${m.totalSources} fuente(s) analizada(s)`;
+    $('panel-strong').textContent = `${m.strongSources} fuente(s) de alta confianza (allowlist)`;
+    $('panel-timestamps').textContent = m.timestamps;
+
+    const insights = [];
+    insights.push(
+      'En un despliegue real, este panel mostraría el Evidence Graph navegable, permitiendo a '
+      + 'lectores, periodistas o auditores ver exactamente qué se ha contrastado y cuándo.'
+    );
+    if (m.similarity > 40) {
+      insights.push(
+        'El indicador de similitud aparece en ámbar/rojo, por lo que el panel podría incluir una '
+        + 'nota adicional sobre posible contenido reutilizado.'
+      );
+    } else {
+      insights.push(
+        'El nivel de similitud se considera aceptable; el panel podría no destacar este aspecto salvo en vistas avanzadas.'
+      );
+    }
+
+    $('panel-insights').innerHTML = insights.join(' ');
+  }
+
+  function updateCms(m) {
+    $('cms-trustscore').textContent = m.articleLength ? `${m.trustScore}` : '–';
+    $('cms-badge-state').textContent = m.precheckLabel;
+    $('cms-plagiarism').textContent = m.articleLength ? `${m.similarity}%` : 'n/a';
+
+    const prov = m.totalSources
+      ? `allow:${m.allowHits}/deny:${m.denyHits}/neutral:${m.neutral}`
+      : 'sin_fuentes';
+    $('cms-provenance').textContent = prov;
+
+    const tagsEl = $('cms-tags');
+    tagsEl.innerHTML = '';
+
+    let veredicto, mostrarBadge, disclaimer, canales;
+    if (!m.articleLength) {
+      veredicto = 'sin_contenido';
+      mostrarBadge = 'false';
+      disclaimer = 'false';
+      canales = 'n/a';
+      $('overall-score').textContent = '–';
+      $('overall-tagline').textContent =
+        'Todavía no hay suficiente información como para decidir si este contenido debería llevar SourceBadge™.';
+    } else if (m.precheck === 'pass') {
+      veredicto = 'apto_para_publicación';
+      mostrarBadge = 'true';
+      disclaimer = m.trustScore >= 90 ? 'false' : 'true';
+      canales = 'web_publica, apps, notas_de_prensa';
+      $('overall-score').textContent = `${m.trustScore} / 100`;
+      $('overall-tagline').textContent =
+        'El contenido supera las comprobaciones clave. Tiene sentido publicarlo con SourceBadge™ visible y, ' +
+        'si se desea, habilitar el panel de trazabilidad para cualquier lector.';
+    } else if (m.precheck === 'review') {
+      veredicto = 'publicable_con_revisión';
+      mostrarBadge = 'true';
+      disclaimer = 'true';
+      canales = 'web_publica_con_disclaimer, newsletters, notas_internas';
+      $('overall-score').textContent = `${m.trustScore} / 100`;
+      $('overall-tagline').textContent =
+        'El contenido es utilizable, pero conviene matizar ciertos pasajes o acompañarlo de un pequeño disclaimer ' +
+        'que explique el alcance de la verificación.';
+    } else {
+      veredicto = 'solo_uso_interno';
+      mostrarBadge = 'false';
+      disclaimer = 'true';
+      canales = 'bi, dashboards_internos, compliance';
+      $('overall-score').textContent = `${m.trustScore} / 100`;
+      $('overall-tagline').textContent =
+        'SourceBadge™ indicaría que este contenido presenta demasiados riesgos como para mostrarse con sello público. ' +
+        'Tiene más sentido utilizarlo en entornos internos o como borrador de trabajo.';
+    }
+
+    tagsEl.innerHTML = `
+      <span class="cms-tag"><strong>veredicto_editorial:</strong> ${veredicto}</span>
+      <span class="cms-tag"><strong>mostrar_badge_publico:</strong> ${mostrarBadge}</span>
+      <span class="cms-tag"><strong>disclaimer_recomendado:</strong> ${disclaimer}</span>
+      <span class="cms-tag"><strong>canales_permitidos:</strong> ${canales}</span>
+    `;
+  }
+</script>
+</body>
+</html>
